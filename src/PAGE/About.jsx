@@ -4,7 +4,7 @@ const About = () => {
   const [profile, setProfile] = useState(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(false);
-  const API = "http://localhost:5000/api/profile";
+  // const API = "http://localhost:5000/api/profile";
   const featchProfile = async () => {
     try {
       const response = await fetch(API);

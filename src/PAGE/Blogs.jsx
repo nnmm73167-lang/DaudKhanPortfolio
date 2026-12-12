@@ -7,7 +7,7 @@ const Blogs = () => {
   const [activeBlog, setActiveBlog] = useState(null);
   const [blogs, setBlogs] = useState([]);
 
-  const API = "http://localhost:5000/api/blogs";
+  // const API = "http://localhost:5000/api/blogs";
 
   async function getAllBlogs() {
     try {
