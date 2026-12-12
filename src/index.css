@@ -1,0 +1,108 @@
+@import url("https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=JetBrains+Mono:ital,wght@0,400;0,500;0,600;1,400&display=swap");
+@import "tailwindcss";
+
+
+:root {
+  /* ---------- Brand / Accent Colors ---------- */
+  --color-primary: #f2c23c; /* Yellow/Gold - logo, buttons, highlights */
+  --color-primary-hover: #ffd25a;
+  --color-primary-dark: #d9a82b;
+  --color-primary-glow: rgba(242, 194, 60, 0.25); /* background glow */
+
+  /* ---------- Background Colors ---------- */
+  --color-bg: #0a0a0a; /* main page background */
+  --color-bg-elevated: #111111; /* cards, code window */
+  --color-bg-header: #161616; /* code window title bar */
+  --color-border: #23232z3; /* subtle borders */
+
+  /* ---------- Text Colors ---------- */
+  --color-text: #ffffff; /* headings */
+  --color-text-muted: #b8b8b8; /* nav links, paragraphs */
+  --color-text-dim: #6b6b6b; /* comments */
+
+  /* ---------- Code / Syntax Colors ---------- */
+  --color-code-tag: #00d9a5; /* <developer>, <skills>, <tech> */
+  --color-code-string: #22e36b; /* "Daud Khan", "Full Stack Developer" */
+  --color-code-attr: #ffffff; /* name=, role=, location= */
+  --color-code-comment: #6b6b6b; /* <!-- Profile Info --> */
+  --color-code-bracket: #4da3ff; /* /> */
+
+  /* ---------- Status Colors ---------- */
+  --color-success: #00e060; /* "Available for freelance" dot + text */
+  --color-dot-red: #ff5f57; /* window dot */
+  --color-dot-yellow: #febc2e; /* window dot */
+  --color-dot-green: #28c840; /* window dot */
+
+  /* ---------- Font Families ---------- */
+  --font-heading: "Outfit", "Poppins", sans-serif;
+  --font-body: "Outfit", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", "Fira Code", "Courier New", monospace;
+
+  /* ---------- Font Sizes ---------- */
+  --fs-hero: clamp(3rem, 7vw, 5.5rem);
+  --fs-h1: 3rem;
+  --fs-h2: 2.25rem;
+  --fs-h3: 1.5rem;
+  --fs-body: 1rem;
+  --fs-small: 0.875rem;
+  --fs-code: 1.1rem;
+
+  /* ---------- Font Weights ---------- */
+  --fw-regular: 400;
+  --fw-medium: 500;
+  --fw-semibold: 600;
+  --fw-bold: 700;
+  --fw-extrabold: 800;
+}
+
+/* ==========================================
+   Utility Classes (optional)
+   ========================================== */
+
+/* Text colors */
+.text-primary {
+  color: var(--color-primary);
+}
+.text-white {
+  color: var(--color-text);
+}
+.text-muted {
+  color: var(--color-text-muted);
+}
+.text-success {
+  color: var(--color-success);
+}
+
+/* Backgrounds */
+.bg-main {
+  background: var(--color-bg);
+}
+.bg-elevated {
+  background: var(--color-bg-elevated);
+}
+.bg-primary {
+  background: var(--color-primary);
+}
+
+/* Fonts */
+.font-heading {
+  font-family: var(--font-heading);
+}
+.font-body {
+  font-family: var(--font-body);
+}
+.font-mono {
+  font-family: var(--font-mono);
+}
+
+/* Code syntax */
+.code-tag {
+  color: var(--color-code-tag);
+}
+.code-string {
+  color: var(--color-code-string);
+}
+.code-comment {
+  color: var(--color-code-comment);
+  font-style: italic;
+}
