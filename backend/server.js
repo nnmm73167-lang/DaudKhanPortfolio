@@ -6,7 +6,7 @@ require("dotenv").config({
 const express = require("express");
 const mongoose = require("mongoose");
 const cookieParser = require("cookie-parser");
-const cors = require('cors')
+const cors = require("cors");
 // 2. Import middleware and routes
 const errorHandler = require("./middelware/errorHandler");
 const AdminRouter = require("./routes/adminRoutes");
@@ -18,6 +18,7 @@ app.use(
       "http://localhost:5173",
       "http://localhost:5174",
       "http://localhost:5175",
+      "https://daud-khan-portfolio.vercel.app",
     ],
     credentials: true,
   }),
