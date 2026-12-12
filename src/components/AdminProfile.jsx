@@ -17,7 +17,7 @@ function AdminProfile() {
 
     try {
 
-      ggg
+      
       const formData = new FormData();
 
       if (image) {
