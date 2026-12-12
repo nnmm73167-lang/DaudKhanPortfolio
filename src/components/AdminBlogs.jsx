@@ -29,7 +29,7 @@ const AdminBlogs = () => {
 
   async function FetchBlogs() {
     try {
-      const response = await api.get(API);
+      const response = await api.get("/api/blogs");
       const result = await response.data;
 
       console.log("admin Blog", result);
@@ -52,7 +52,7 @@ const AdminBlogs = () => {
     if (!window.confirm("Are you want to delete this blogs")) return;
 
     try {
-      const respone = await api.delete(`${API}/${id}`);
+      const respone = await api.delete(`${"/api/blogs"}/${id}`);
 
       if (respone.data.success) {
         setBlogs((p) => p.filter((e) => e._id !== id));
@@ -67,7 +67,7 @@ const AdminBlogs = () => {
     e.preventDefault();
 
     try {
-      const creatBlog = await api.post(API, {
+      const creatBlog = await api.post("/api/blogs", {
         title: title,
         discription: discription,
         shortDescription: shortDescription,

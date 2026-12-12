@@ -15,7 +15,7 @@ const Blogs = () => {
       const result = response.data;
 
       setBlogs(result);
-      console.log(result, "blogs");
+      
     } catch (err) {
       console.log(err);
     }

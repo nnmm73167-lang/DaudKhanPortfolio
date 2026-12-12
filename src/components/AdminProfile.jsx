@@ -9,7 +9,8 @@ function AdminProfile() {
   const [loading, setLoading] = useState(true);
   const [editId, setEditId] = useState(null);
 
-  const API_URL = "http://localhost:5000/api/profile";
+  const API_URL =
+    import.meta.env.VITE_API_URL|| "http://localhost:5000/api/profile";
   // ===================
   async function handleProfileSumbit(e) {
     e.preventDefault();
@@ -27,9 +28,12 @@ function AdminProfile() {
       formData.append("totalProject", totalProject);
 
       if (editId) {
-        const response = await api.patch(`${API_URL}/${editId}`, formData);
+        const response = await api.patch(
+          `${"/api/profile"}/${editId}`,
+          formData,
+        );
       } else {
-        const res = await api.post(API_URL, formData);
+        const res = await api.post("/api/profile", formData);
       }
 
       await featchProfile();
@@ -57,9 +61,8 @@ function AdminProfile() {
   // ++++++++++++++++++++++++++++++++++++++++
   async function featchProfile() {
     try {
-      const respose = await fetch(API_URL);
-      const result = await respose.json();
-
+      const respose = await api.get("/api/profile");
+      
       if (result.success) {
         setProfile(result.data);
         setLoading(false);
@@ -77,7 +80,7 @@ function AdminProfile() {
     if (!window.confirm("are you want to delete profile!")) return;
 
     try {
-      const res = await api.delete(`${API_URL}/${id}`);
+      const res = await api.delete(`${"/api/profile"}/${id}`);
 
       if (res.data.success) {
         setProfile((prev) => prev.filter((p) => p.id !== id));
