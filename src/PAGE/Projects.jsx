@@ -9,6 +9,7 @@ const Projects = () => {
       const res = await api.get("/api/projects");
       const list = Array.isArray(res) ? res : (res?.data ?? res?.data?.data);
       setProjects(Array.isArray(list) ? list : []);
+      console.log("hi evry one")
     } catch (err) {
       console.log(err);
       setProjects([]);
