@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from "react";
+import api from "../lib/axios";
 
 const About = () => {
   const [profile, setProfile] = useState(null);
@@ -7,13 +8,13 @@ const About = () => {
   // const API = "http://localhost:5000/api/profile";
   const featchProfile = async () => {
     try {
-      const response = await fetch(API);
-      const result = await response.json();
-      if (result.success) {
-        setProfile(result.data[0]);
+      const response = await api.get("/api/profile");
+      if (response.data.success) {
+        setProfile(response.data.data[0]);
         setLoading(false);
+        // console.log(response.data)
       }
-      console.log(result);
+      // console.log(result);
     } catch (err) {
       console.log("err", err);
       setLoading(false);

@@ -26,7 +26,7 @@ api.interceptors.request.use(
 // Response Interceptor: Seedha response.data return karega (jaisa aapke Home.jsx mein use hua hai)
 api.interceptors.response.use(
   (response) => {
-    return response.data;
+    return response;
   },
   (error) => {
     const message =

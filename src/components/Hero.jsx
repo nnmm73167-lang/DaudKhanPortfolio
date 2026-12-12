@@ -1,17 +1,19 @@
 import { Key } from "lucide-react";
 import { useEffect, useState } from "react";
+import api from "../lib/axios";
 
 function Hero() {
-  const API = "http://localhost:5000/api/profile";
+  // const API = "http://localhost:5000/api/profile";
   const [profile, setProfile] = useState([]);
   const [loading, setLoading] = useState(true);
   const fetchProfileData = async () => {
     try {
-      const response = await fetch(API);
-      const result = await response.json();
-      if (result.success) {
-        setProfile(result.data);
-      }
+      const response = await api.get("/api/profile");
+      // const result = await response.json();
+      // if (result.success) {
+      setProfile(response.data.data);
+      // console.log(response.data)
+
       setLoading(false);
     } catch (err) {
       console.log(err);

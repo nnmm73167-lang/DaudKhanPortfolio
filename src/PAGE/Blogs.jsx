@@ -11,11 +11,10 @@ const Blogs = () => {
 
   async function getAllBlogs() {
     try {
-      const response = await api.get(API);
-      const result = response.data;
+      const response = await api.get("/api/blogs");
+      // const result = response.data;
 
-      setBlogs(result);
-      
+      setBlogs(response.data.data);
     } catch (err) {
       console.log(err);
     }
