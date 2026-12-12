@@ -15,20 +15,21 @@ import {
   LockKeyhole,
   ArrowLeft,
 } from "lucide-react";
+import api from "../lib/axios";
 
 // ================= API CONFIGURATION =================
 
-const API = axios.create({
-  baseURL: import.meta.env.VITE_API_URL || "http://localhost:5000/api",
+// const API = axios.create({
+//   baseURL: import.meta.env.VITE_API_URL || "http://localhost:5000/api",
 
-  withCredentials: true,
-  timeout: 15000,
+//   withCredentials: true,
+//   timeout: 15000,
 
-  headers: {
-    "Content-Type": "application/json",
-    Accept: "application/json",
-  },
-});
+//   headers: {
+//     "Content-Type": "application/json",
+//     Accept: "application/json",
+//   },
+// });
 
 // ================= ERROR HANDLER =================
 
@@ -192,7 +193,7 @@ const AdminLogin = () => {
       requestLock.current = true;
       setResending(true);
 
-      const { data } = await API.post("/auth/send-otp", {
+      const { data } = await api.post("/api/auth/send-otp", {
         email,
       });
 
