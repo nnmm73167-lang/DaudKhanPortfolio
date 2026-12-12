@@ -162,7 +162,7 @@ const AdminLogin = () => {
       requestLock.current = true;
       setLoading(true);
 
-      const { data } = await API.post("/auth/send-otp", {
+      const { data } = await api.post("/api/auth/send-otp", {
         email: normalizedEmail,
       });
 
@@ -229,7 +229,7 @@ const AdminLogin = () => {
       requestLock.current = true;
       setLoading(true);
 
-      const { data } = await API.post("/auth/verify-otp", {
+      const data  = await api.post("/api/auth/verify-otp", {
         email,
         otp,
       });
