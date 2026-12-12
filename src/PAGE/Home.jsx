@@ -26,7 +26,7 @@ function Home() {
       <Contact />
       {/* <AdminDashboard /> */}
       
-      <Footer />
+     
     </>
   );
 }
