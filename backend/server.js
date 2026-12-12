@@ -19,6 +19,7 @@ app.use(
       "http://localhost:5174",
       "http://localhost:5175",
       "https://daud-khan-portfolio.vercel.app",
+      "https://daud-khan-portfolio-5tny1l6vq-nnmm73167-langs-projects.vercel.app",
     ],
     credentials: true,
   }),
